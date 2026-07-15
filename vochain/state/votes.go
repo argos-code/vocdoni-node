@@ -263,14 +263,16 @@ func (s *State) IterateVotes(processID []byte, committed bool, callback func(vot
 	} else if err != nil {
 		return err
 	}
-	votesTree.Iterate(func(_, v []byte) bool {
+	if err := votesTree.Iterate(func(_, v []byte) bool {
 		var sdbVote models.StateDBVote
 		if err := proto.Unmarshal(v, &sdbVote); err != nil {
 			log.Errorw(err, "cannot unmarshal vote")
 			return false
 		}
 		return callback(&sdbVote)
-	})
+	}); err != nil {
+		return fmt.Errorf("IterateVotes: tree iteration failed: %w", err)
+	}
 	return nil
 }
 
