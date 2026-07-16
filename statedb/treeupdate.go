@@ -259,7 +259,6 @@ func propagateRoot(treeUpdate *TreeUpdate) ([]byte, error) {
 			return false
 		}
 		if root == nil {
-			gerr = err
 			return true
 		}
 		key := sub.cfg.parentLeafKey
